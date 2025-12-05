@@ -222,3 +222,6 @@ __marimo__/
 instance/*.db
 *.sqlite
 *.sqlite3
+
+#Others
+*.example
