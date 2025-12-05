@@ -1,20 +1,3 @@
-# import os
-
-
-# class Config:
-#     # Required env vars – fail fast if not provided
-#     DATABASE_URL = os.environ.get("DATABASE_URL")
-#     if DATABASE_URL is None:
-#         raise RuntimeError("DATABASE_URL environment variable is required")
-
-#     SQLALCHEMY_DATABASE_URI = DATABASE_URL
-#     SQLALCHEMY_TRACK_MODIFICATIONS = False
-
-#     # General app config
-#     ENV = os.environ.get("FLASK_ENV", "production")
-#     DEBUG = ENV == "development"
-#     LOG_LEVEL = os.environ.get("LOG_LEVEL", "INFO")
-
 import os
 from dotenv import load_dotenv
 

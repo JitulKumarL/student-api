@@ -53,7 +53,7 @@ def get_students():
 
 @api_v1.get("/students/<int:student_id>")
 def get_student(student_id):
-    student = Student.query.get(student_id)
+    student = db.session.get(Student, student_id)
     if not student:
         logger.info("Student not found id=%s", student_id)
         return jsonify({"error": "Student not found"}), 404
@@ -62,7 +62,7 @@ def get_student(student_id):
 
 @api_v1.put("/students/<int:student_id>")
 def update_student(student_id):
-    student = Student.query.get(student_id)
+    student = db.session.get(Student, student_id)
     if not student:
         logger.info("Student not found id=%s", student_id)
         return jsonify({"error": "Student not found"}), 404
@@ -95,7 +95,7 @@ def update_student(student_id):
 
 @api_v1.delete("/students/<int:student_id>")
 def delete_student(student_id):
-    student = Student.query.get(student_id)
+    student = db.session.get(Student, student_id)
     if not student:
         logger.info("Student not found id=%s", student_id)
         return jsonify({"error": "Student not found"}), 404
